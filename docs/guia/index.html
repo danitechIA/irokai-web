@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="canonical" href="https://danitechia.github.io/irokai-web/guia/"><meta name="description" content="Guía gratuita en español para dominar CachyOS, Hyprland, la terminal y tu escritorio con Irokai.">
+<link rel="canonical" href="https://danitechia.github.io/irokai-web/guia/"><meta name="description" content="Guía gratuita en español de Irokai 3: atajos de teclado, estéticas, fondos, Centro, widgets y cómo dominar Hyprland y la terminal.">
 <title>色界 · Guía de Irokai y CachyOS</title>
 <style>
 :root{
@@ -173,7 +173,7 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
   <p class="lead rv">Tu sistema es <b>CachyOS</b>, una distribución basada en Arch Linux y optimizada para tu procesador (Irokai también funciona en <b>Arch Linux</b> y <b>EndeavourOS</b>). Encima tienes estas piezas:</p>
   <div class="grid rv">
     <div class="card"><span class="ico">🪟</span><h4>Hyprland</h4><p>Gestor de ventanas en mosaico, con las animaciones. Se configura en Lua, en <code>~/.config/hypr/</code>.</p></div>
-    <div class="card"><span class="ico">🌙</span><h4>Noctalia</h4><p>La barra, el dock, el lanzador, las notificaciones, el bloqueo, los fondos y los colores automáticos.</p></div>
+    <div class="card"><span class="ico">🌙</span><h4>Irokai Shell</h4><p>El escritorio propio de Irokai, de cristal: barra, dock, lanzador, avisos, Centro, widgets, pantalla de bloqueo y el fondo.</p></div>
     <div class="card"><span class="ico">色</span><h4>Irokai</h4><p>Une todo: estéticas, fondos (también animados), sonidos, animaciones, pantallas y un menú central. Abre el menú con <kbd>Super</kbd>+<kbd>M</kbd>.</p></div>
     <div class="card"><span class="ico">🐱</span><h4>Kitty + Fish + Starship</h4><p>Terminal, shell y prompt. Los colores y el símbolo del prompt cambian con la estética.</p></div>
     <div class="card"><span class="ico">📸</span><h4>Btrfs + Snapper</h4><p>Antes y después de cada instalación se guarda una instantánea del sistema, así que siempre puedes volver atrás.</p></div>
@@ -196,7 +196,7 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
     <tr><td><kbd>Super</kbd>+<kbd>W</kbd> · <kbd>E</kbd> · <kbd>T</kbd> · <kbd>C</kbd></td><td>Tu navegador o app (se elige en Ajustes) · Archivos · Editor · Calculadora</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>M</kbd></td><td>Menú de Irokai: todo en un sitio</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>H</kbd></td><td>Lista de atajos con buscador (en español)</td></tr>
-    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></td><td>Chuleta visual de atajos (panel de Noctalia)</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>H</kbd></td><td>Chuleta visual de atajos</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>G</kbd></td><td>Esta guía</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>L</kbd></td><td>Bloquear la pantalla</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd></td><td>Apagar / reiniciar / cerrar sesión</td></tr>
@@ -207,10 +207,10 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Y</kbd></td><td>Elegir estética</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>K</kbd></td><td>Rueda de acciones rápidas: modo juego o ahorro, claro/oscuro, captura, grabar, fondo animado, aleatorio y pantallas (números 1-8)</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>O</kbd></td><td>Hoy: hora, tiempo, calendario, sistema y música de un vistazo</td></tr>
-    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>N</kbd> · mantener <kbd>Super</kbd>+<kbd>N</kbd></td><td>Siguiente fondo · selector de fondos en carrusel o panal de hexágonos (← → cambiar, ↑ ↓ categoría, Tab filtra por color, Enter poner)</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>N</kbd> · mantener <kbd>Super</kbd>+<kbd>N</kbd></td><td>Siguiente fondo · selector de fondos en carrusel o panal de hexágonos (← → cambiar, ↑ ↓ categoría, Tab filtra por color, V cambia carrusel ↔ panal, Enter poner)</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>N</kbd></td><td>Fondo aleatorio</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Ctrl</kbd>+<kbd>N</kbd></td><td>Elegir fondo con vista previa</td></tr>
-    <tr><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Panel de fondos de Noctalia (por carpetas)</td></tr>
+    <tr><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>W</kbd></td><td>Selector de fondos</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>W</kbd></td><td>Siguiente fondo animado</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Quitar el fondo animado</td></tr>
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd></td><td>Modo claro / oscuro</td></tr>
@@ -241,14 +241,16 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
     <tr><td><kbd>Super</kbd>+<kbd>←↑→↓</kbd></td><td>Pasar a la ventana de al lado</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>←↑→↓</kbd></td><td>Mover la ventana</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>F</kbd> / <kbd>Shift</kbd>+<kbd>F</kbd></td><td>Pantalla completa / maximizar</td></tr>
-    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>D</kbd></td><td>Mostrar el escritorio (como en Windows)</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>D</kbd></td><td>Maximizar la ventana (se siguen viendo la barra y el dock)</td></tr>
     <tr class="nuevo"><td><kbd>Alt</kbd>+<kbd>F4</kbd> · <kbd>Super</kbd>+<kbd>Q</kbd></td><td>Cerrar la ventana</td></tr>
     <tr class="nuevo"><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td>Administrador de tareas (monitor del sistema y procesos)</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>Espacio</kbd></td><td>Ventana flotante ⇄ en mosaico</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>J</kbd></td><td>Girar la división horizontal/vertical</td></tr>
     <tr><td><kbd>Super</kbd>+arrastrar (clic izq. / der.)</td><td>Mover / cambiar el tamaño con el ratón</td></tr>
-    <tr><td><kbd>Super</kbd>+<kbd>Tab</kbd> · <kbd>Alt</kbd>+<kbd>Tab</kbd></td><td>Selector de ventanas · siguiente ventana</td></tr>
-    <tr><td><kbd>Super</kbd>+<kbd>Esc</kbd></td><td>Matar una ventana colgada (haz clic en ella)</td></tr>
+    <tr><td><kbd>Super</kbd>+<kbd>Tab</kbd> · <kbd>Alt</kbd>+<kbd>Tab</kbd></td><td>Cambiar de app (mantén Super y pulsa Tab; al soltar, vas) · siguiente ventana</td></tr>
+    <tr><td><kbd>Super</kbd>+<kbd>º</kbd></td><td>Vista general: los escritorios con sus ventanas</td></tr>
+    <tr><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd></td><td>Anotar la pantalla (lápiz, flechas, rectángulos; Ctrl+C copia la captura)</td></tr>
+    <tr><td><kbd>Super</kbd>+<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td>Matar una ventana colgada (haz clic en ella)</td></tr>
   </table></div>
 
   <h3 class="rv">Escritorios</h3>
@@ -260,16 +262,20 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
     <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>1</kbd>…<kbd>9</kbd></td><td>Mandar la ventana al escritorio N</td></tr>
   </table></div>
 
-  <h3 class="rv">Utilidades de Noctalia</h3>
+  <h3 class="rv">Utilidades del escritorio</h3>
   <div class="tabla rv"><table class="k">
     <tr><td><kbd>Super</kbd>+<kbd>X</kbd></td><td>Centro de control (wifi, sonido, bluetooth, salida de audio)</td></tr>
-    <tr><td><kbd>Super</kbd>+<kbd>Z</kbd></td><td>Ajustes de Noctalia (barra, dock, widgets…)</td></tr>
+    <tr><td><kbd>Super</kbd>+<kbd>Z</kbd></td><td>Centro Irokai (todo el escritorio)</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>A</kbd> · <kbd>V</kbd> · <kbd>.</kbd></td><td>Notificaciones · Portapapeles · Emojis</td></tr>
-    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Captura de una zona, como en Windows (se copia: pégala con Ctrl+V)</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Captura con editor, como en Windows: elige la zona, dibuja encima y cópiala o guárdala</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>R</kbd></td><td>Grabar la pantalla con sonido (otra vez para parar)</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd></td><td>Copiar el texto de una zona de la pantalla</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd></td><td>Traducir al español el texto de una zona (usa internet)</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd></td><td>Mostrar / ocultar los widgets del escritorio</td></tr>
+    <tr class="nuevo"><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>L</kbd></td><td>Siguiente look del escritorio (islas, macOS, mínimo…)</td></tr>
     <tr><td><kbd>ImprPant</kbd> / <kbd>Super</kbd>+<kbd>ImprPant</kbd></td><td>Captura de una zona / de toda la pantalla</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>P</kbd></td><td>Cuentagotas: copia un color de la pantalla</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>+</kbd>/<kbd>-</kbd></td><td>Lupa</td></tr>
-    <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Esc</kbd></td><td>Monitor del sistema (btop)</td></tr>
     <tr><td><kbd>Alt</kbd>+<kbd>Shift</kbd></td><td>Idioma del teclado: ES ⇄ US</td></tr>
   </table></div>
   <div class="nota rv"><b class="tag">技</b><div><b>Touchpad:</b> con 4 dedos hacia los lados cambias de escritorio. Con 3 dedos: hacia abajo cierras la ventana, hacia arriba la pones en pantalla completa y hacia la izquierda la haces flotante.</div></div>
@@ -288,7 +294,7 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
     <li>el dibujo de bienvenida de la terminal;</li>
     <li>el tema de Spotify.</li>
   </ul>
-  <p class="rv">Da igual cómo cambies el fondo: con <kbd>Super</kbd>+<kbd>N</kbd>, con el panel de Noctalia o con el comando <code>fondo</code>. En todos los casos la estética se aplica sola.</p>
+  <p class="rv">Da igual cómo cambies el fondo: con <kbd>Super</kbd>+<kbd>N</kbd>, con el selector o con el comando <code>fondo</code>. En todos los casos la estética se aplica sola.</p>
   <h3 class="rv">Añade cualquier fondo: se configura solo ✨</h3>
   <p class="rv">Pon <b>cualquier imagen</b> (o vídeo) y Irokai hace el resto. Lee sus colores, elige la estética que mejor le va (retro si es neón, sakura si es rosa, manga si es blanco y negro…) y lo viste todo a juego: barra, bordes, terminal, VS Code y Spotify.</p>
 <pre class="rv"><code><span class="k">fondo añadir</span> ~/Descargas/mi-foto.jpg          <span class="c"># una imagen</span>
@@ -297,13 +303,13 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
 <span class="k">fondo añadir</span> ~/Vídeos/lluvia.mp4              <span class="c"># un vídeo: se pone como fondo animado</span></code></pre>
   <p class="rv">También puedes copiar tus imágenes en la carpeta <code>~/Imágenes/Wallpapers/mios</code> (Super+M → «Añadir mis fondos» la abre) y ponerlas con <kbd>Super</kbd>+<kbd>N</kbd>.</p>
   <div class="grid rv" id="esteticas">
-    <div class="card est" style="--c:#c62828"><span class="sim">激</span><h4>Shōnen</h4><p>Monocromo, carmesí y dorado: tensión de manga de acción.</p><span class="meta">carpeta <code>shonen</code> · animación dramática · Spotify Psycho</span></div>
+    <div class="card est" style="--c:#c62828"><span class="sim">激</span><h4>Shōnen</h4><p>Monocromo, carmesí y dorado: tensión de manga de acción.</p><span class="meta">carpeta <code>shonen</code> · animación dramática</span></div>
     <div class="card est" style="--c:#e53935"><span class="sim">侍</span><h4>Samurái</h4><p>Tinta negra, papel y sangre. Japón tradicional.</p><span class="meta">carpeta <code>japon</code> · fluida · UltraBlack</span></div>
     <div class="card est" style="--c:#d27e99"><span class="sim">桜</span><h4>Sakura</h4><p>Primavera japonesa: rosa, crema y pétalos.</p><span class="meta">carpeta <code>sakura</code> · fluida · RosePine</span></div>
     <div class="card est" style="--c:#7e9cd8"><span class="sim">✦</span><h4>Anime</h4><p>Colores vivos sacados del fondo, como un opening.</p><span class="meta">carpeta <code>anime</code> · rebote · Catppuccin</span></div>
     <div class="card est" style="--c:#eeeeee"><span class="sim">漫</span><h4>Manga</h4><p>Blanco y negro puro, sin esquinas redondeadas.</p><span class="meta">carpeta <code>manga</code> · rápida · VantaBlack</span></div>
     <div class="card est" style="--c:#957fb8"><span class="sim">☾</span><h4>Lo-fi</h4><p>Noches tranquilas y morados suaves.</p><span class="meta">carpeta <code>lofi</code> · fluida · RosePine</span></div>
-    <div class="card est" style="--c:#ff2a6d"><span class="sim">◢</span><h4>Retro</h4><p>Synthwave: neón rosa y cian.</p><span class="meta">carpeta <code>retro</code> · rebote · BladeRunner</span></div>
+    <div class="card est" style="--c:#ff2a6d"><span class="sim">◢</span><h4>Retro</h4><p>Synthwave: neón rosa y cian.</p><span class="meta">carpeta <code>retro</code> · rebote</span></div>
     <div class="card est" style="--c:#ffb000"><span class="sim">▣</span><h4>Pixel</h4><p>Pixel art y nostalgia de 16 bits.</p><span class="meta">carpeta <code>pixel</code> · rápida · Futura</span></div>
     <div class="card est" style="--c:#7cfc00"><span class="sim">⬢</span><h4>Mecha</h4><p>Robots gigantes: morado, verde ácido y alertas de sistema.</p><span class="meta">carpeta <code>mecha</code> · dramática · Dracula</span></div>
     <div class="card est" style="--c:#7aa89f"><span class="sim">静</span><h4>Calma</h4><p>Paisajes tranquilos.</p><span class="meta">carpeta <code>calma</code> · fluida · Nord</span></div>
@@ -320,7 +326,8 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
 <span class="k">fondo</span> categorias           <span class="c"># carpetas, cuántos fondos tiene cada una y su estética</span>
 <span class="k">fondo</span> auto 30              <span class="c"># cambia solo cada 30 minutos («fondo auto no» lo desactiva)</span>
 <span class="k">fondo</span> ~/Descargas/foto.jpg  <span class="c"># cualquier imagen tuya</span>
-<span class="k">fondo</span> abrir                <span class="c"># abre la carpeta de fondos</span></code></pre>
+<span class="k">fondo</span> abrir                <span class="c"># abre la carpeta de fondos</span>
+<span class="k">fondo</span> generar              <span class="c"># uno original con tus colores (degradado, aurora, kanji, noche, ondas, bokeh o azar)</span></code></pre>
 
   <h3 class="rv">Fondos animados 動</h3>
   <p class="rv">Los vídeos y GIF de <code>~/Imágenes/Wallpapers/animados</code> se reproducen como fondo. Se pausan solos cuando juegas o ves algo a pantalla completa y se recuerdan al reiniciar.</p>
@@ -414,12 +421,14 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
   <div class="grid rv">
     <div class="card"><h4>🎮 Modo juego · <kbd>Super</kbd>+<kbd>G</kbd></h4><p>Quita el desenfoque, las sombras y las animaciones pesadas, congela el fondo animado, silencia las notificaciones y pone el perfil de energía en rendimiento. Se aplica al instante, sin recargar el escritorio. <b>Automático:</b> en Steam, juego → Propiedades → Opciones de lanzamiento, escribe <code>gamemoderun %command%</code> y el modo juego se pondrá al abrirlo y se quitará al cerrarlo.</p></div>
     <div class="card"><h4>🔋 Modo ahorro · <kbd>Super</kbd>+<kbd>B</kbd></h4><p>Lo mismo, pero con el perfil de ahorro de energía: más horas de batería.</p></div>
-    <div class="card"><h4>🌙 Luz nocturna · <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd></h4><p>Tonos cálidos para descansar la vista por la noche.</p></div>
+    <div class="card"><h4>🌙 Luz nocturna · <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>N</kbd></h4><p>Tonos cálidos para descansar la vista por la noche: a las horas que digas o del atardecer al amanecer de tu ciudad.</p></div>
     <div class="card"><h4>🌐 Traducir la pantalla · <kbd>Super</kbd>+<kbd>Ctrl</kbd>+<kbd>T</kbd></h4><p>Elige una zona con texto (en inglés, japonés…) y te la traduce al español. Usa internet solo para ese texto.</p></div>
     <div class="card"><h4>☕ Cafeína · <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>K</kbd></h4><p>La pantalla no se apaga ni se bloquea mientras está activa.</p></div>
     <div class="card"><h4>🔕 No molestar · <kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>D</kbd></h4><p>Silencia las notificaciones hasta que lo vuelvas a pulsar.</p></div>
     <div class="card"><h4>📋 Portapapeles · <kbd>Super</kbd>+<kbd>V</kbd></h4><p>Todo lo que has copiado (texto e imágenes), para pegarlo otra vez.</p></div>
     <div class="card"><h4>♥ Favoritos y ocultar fondos</h4><p>En el selector (mantén <kbd>Super</kbd>+<kbd>N</kbd>): <kbd>F</kbd> marca favorito y <kbd>Supr</kbd> oculta el fondo sin borrarlo.</p></div>
+    <div class="card"><h4>↖ Esquinas activas</h4><p>Lleva el ratón a una esquina y se abre la vista general, el lanzador, las notificaciones… o se bloquea. Centro → Pantalla y bloqueo.</p></div>
+    <div class="card"><h4>📽 Presentación</h4><p>Un toque en los Ajustes rápidos: la pantalla no se apaga, sin notificaciones y sin widgets. Otro toque y todo vuelve como estaba.</p></div>
     <div class="card"><h4>🔒 Bloquear colores</h4><p>Ajustes → Fondos y colores: cambias de fondo y los colores del escritorio se quedan como están.</p></div>
   </div>
   <h3 class="rv">Widgets del escritorio que se mueven</h3>
@@ -428,9 +437,9 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
   <p class="rv">En el mismo panel (<kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>) eliges cómo se ve la música en el escritorio: <b>barras</b> (en espejo, clásicas, finas o gruesas; pegadas abajo, arriba, a la izquierda o a la derecha, o en el centro, y del revés si quieres; o donde tú las pongas con «Mover y colocar») <b>ondas</b> (onda, anillos o las dos) y la <b>esfera</b>, la que viene de serie en el centro (un plugin de la comunidad que el instalador compila en tu equipo; si no se pudo, verás los anillos). Toman los colores de tu fondo y se apagan solos cuando hay ventanas encima. También con comandos: <code>irokai visualizador barras espejo abajo</code>, <code>irokai visualizador barras-sitio derecha</code> o <code>irokai visualizador barras-invertir</code> o <code>irokai visualizador color barras secundario-terciario</code>.</p>
 
   <h3 class="rv">Pantalla apagada y bloqueo</h3>
-  <p class="rv">Si no tocas el PC, la pantalla se apaga a los <b>10 minutos</b> y se bloquea a los <b>15</b> si el escritorio está vacío; con apps abiertas no se bloquea (se cambia en el Centro → Ajustes). Antes se oscurece 3 segundos: mueve el ratón y se cancela. Un vídeo o un juego a pantalla completa no cuenta. Para cambiar los tiempos o activar la suspensión: Ajustes de Noctalia → <b>Inactividad</b>.</p>
+  <p class="rv">Si no tocas el PC, la pantalla se apaga a los <b>10 minutos</b> y se bloquea a los <b>15</b> si el escritorio está vacío; con apps abiertas no se bloquea (se cambia en el Centro → Ajustes). Antes se oscurece 3 segundos: mueve el ratón y se cancela. Un vídeo o un juego a pantalla completa no cuenta. Para cambiar los tiempos o activar la suspensión: Centro → Apariencia → <b>Bloqueo</b>.</p>
   <h3 class="rv">Apariencia: cómo se ve todo</h3>
-  <p class="rv">En el Centro (<kbd>Super</kbd>+<kbd>M</kbd>) → <b>Apariencia</b> eliges cómo se ve cada parte. Si no sabes dónde está algo, escríbelo en el <b>buscador</b> de arriba del Centro («color», «barras», «dock», «sonido»…): salen los ajustes de todas las pestañas, las estéticas y los atajos, y los puedes cambiar desde ahí mismo. Arriba está <b>Colores</b>: el color de todo en un solo sitio (color principal, paneles, widgets, barras y ondas de música y esfera), siempre con los mismos nombres: <b>primario</b>, <b>secundario</b> y <b>terciario</b> son los tres colores que salen de tu fondo, y a las barras y las ondas también les puedes poner un degradado entre dos. Después: tamaño de la interfaz, contraste, esquinas, colores sacados del fondo, la barra (posición, fondo, grosor, cápsulas), el dock (posición, iconos, efecto lupa), las notificaciones, la pantalla de bloqueo y los widgets: diseño moderno o clásico, color de acento y fondo (tarjeta, cristal o sin fondo). Cada widget tiene además su engranaje en «Mover y colocar» (el reloj, por ejemplo, también tiene un diseño «Minimal»). También cambia el aspecto de los paneles de Irokai: tarjetas, espaciado, tamaño del texto y color. Hay estilos completos con un clic (Minimal, Cristal, Grande y claro, Ligero) y <b>Restablecer</b> en cada sección. Lo que gasta más gráfica lo pone «+GPU».</p>
+  <p class="rv">En el Centro (<kbd>Super</kbd>+<kbd>M</kbd>) → <b>Apariencia</b> eliges cómo se ve cada parte. Si no sabes dónde está algo, escríbelo en el <b>buscador</b> de arriba del Centro («color», «barras», «dock», «sonido»…): salen los ajustes de todas las pestañas, las estéticas y los atajos, y los puedes cambiar desde ahí mismo. Arriba está <b>Colores</b>: el color de todo en un solo sitio (color principal, paneles, widgets, barras y ondas de música y esfera), siempre con los mismos nombres: <b>primario</b>, <b>secundario</b> y <b>terciario</b> son los tres colores que salen de tu fondo, y a las barras y las ondas también les puedes poner un degradado entre dos. Después: tamaño de la interfaz, contraste, esquinas, colores sacados del fondo, la barra (posición, fondo, grosor, cápsulas), el dock (posición, iconos, efecto lupa), las notificaciones, la pantalla de bloqueo y los widgets: diseño moderno o clásico, color de acento y fondo (tarjeta, cristal o sin fondo). Los ajustes de <b>cada</b> widget están en el Centro → <b>Widgets</b> (o haz un clic en el widget y pulsa <b>⚙ Ajustes</b>): fondo (tarjeta, cristal o sin fondo), diseño, color de las letras, segundos, letra… con botones y al momento. El reloj tiene los diseños Moderno, Clásico, Minimal y <b>Día</b> (el día en letras grandes, con varias letras para elegir). También cambia el aspecto de los paneles de Irokai: tarjetas, espaciado, tamaño del texto y color. Hay estilos completos con un clic (Minimal, Cristal, Grande y claro, Ligero) y <b>Restablecer</b> en cada sección. Lo que gasta más gráfica lo pone «+GPU».</p>
   <h3 class="rv">Ajustes · <kbd>Super</kbd>+<kbd>I</kbd></h3>
   <p class="rv">Un menú con todo lo configurable: estética automática, colores por fondo, colores de Spotify, sonidos, animaciones, cambio automático de fondo, modos, luz nocturna y widgets. También puedes editar a mano <code>~/.config/irokai/irokai.conf</code>.</p>
 
@@ -505,7 +514,7 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
   <div class="grid rv">
     <div class="card"><span class="ico">🎵</span><h4>Spotify con tu estética</h4><p>Cada estética trae su tema de Spotify (Spicetify + Sleek). Si Spotify está abierto, el tema nuevo se aplica la próxima vez que lo abras.</p></div>
     <div class="card"><span class="ico">🎤</span><h4>Letras en karaoke</h4><p><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd> abre la letra sincronizada de lo que suena.</p></div>
-    <div class="card"><span class="ico">🌊</span><h4>En el escritorio</h4><p>Un reproductor y un visualizador que se mueve con la música. Los colocas con <code>noctalia msg desktop-widgets-edit</code>.</p></div>
+    <div class="card"><span class="ico">🌊</span><h4>En el escritorio</h4><p>Un reproductor y un visualizador que se mueve con la música. Los colocas con <kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>E</kbd>: arrástralos donde quieras.</p></div>
     <div class="card"><span class="ico">📊</span><h4>En la terminal</h4><p><code>cava</code>: barras con los colores de tu tema.</p></div>
   </div>
   <h3 class="rv">Spotify, de dos maneras</h3>
@@ -547,10 +556,10 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
   </div>
   <h3 class="rv">Segundo escritorio: KDE Plasma (opcional)</h3>
   <p class="rv">Si lo instalaste (<code>./install.sh --con-plasma</code>): Cierra sesión (<kbd>Super</kbd>+<kbd>Alt</kbd>+<kbd>C</kbd>) y en la pantalla de inicio elige <b>Plasma</b> o <b>Hyprland</b>. Plasma se parece más a Windows: barra abajo, menú de inicio y todo con el ratón. Tus archivos y programas son los mismos en los dos.</p>
-  <h3 class="rv">Plugins de la barra (Noctalia)</h3>
-  <p class="rv">Tienes activados la chuleta de atajos, las letras de canciones, y el actualizador. Hay más de 150 en <kbd>Super</kbd>+<kbd>Z</kbd> → Plugins: pomodoro, notas, AniList, tiempo, radio…</p>
-  <h3 class="rv">Inspiración: rices famosos</h3>
-  <p class="rv"><a href="https://github.com/end-4/dots-hyprland">end-4/dots-hyprland</a> · <a href="https://github.com/HyDE-Project/HyDE">HyDE</a> · <a href="https://github.com/mylinuxforwork/dotfiles">ML4W</a> · <a href="https://github.com/JaKooLit/Hyprland-Dots">JaKooLit</a> · <a href="https://github.com/noctalia-dev/noctalia-shell">Noctalia</a> · <a href="https://reddit.com/r/unixporn">r/unixporn</a></p>
+  <h3 class="rv">Extras del escritorio</h3>
+  <p class="rv">Vienen de serie: la chuleta de atajos (<kbd>Super</kbd>+<kbd>H</kbd>), las letras sincronizadas de la canción que suena (<kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>), la vista general de ventanas (<kbd>Super</kbd>+<kbd>º</kbd>), el cambio de app (<kbd>Super</kbd>+<kbd>Tab</kbd>), anotar la pantalla (<kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>A</kbd>), el historial del portapapeles con imágenes (<kbd>Super</kbd>+<kbd>V</kbd>) y el buscador con calculadora (<kbd>Super</kbd>+<kbd>Espacio</kbd>).</p>
+  <h3 class="rv">Ideas y ayuda de la comunidad</h3>
+  <p class="rv"><a href="https://quickshell.org">Quickshell</a> · <a href="https://wiki.hypr.land">wiki de Hyprland</a> · <a href="https://reddit.com/r/unixporn">r/unixporn</a>: escritorios de todo el mundo para inspirarte.</p>
   <button class="hecho-btn" data-c="c8">Marcar como aprendido</button>
 </section>
 
@@ -574,7 +583,7 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
   <div class="cab rv"><span class="num">十</span><div><small>救助 · RESCATE</small><h2>Mantenimiento y rescate</h2></div></div>
   <h3 class="rv">Costumbres sanas</h3>
   <div class="tabla rv"><table class="k">
-    <tr><td><code>irokai actualizar</code></td><td>Una vez por semana: guarda una instantánea del sistema, actualiza el sistema y lo de AUR, avisa si hay versión nueva de Irokai y revisa que todo vaya bien. Si llega un Hyprland o un Noctalia que Irokai aún no ha probado, te propone esperar con esos dos (el resto se actualiza). Si se actualizó el kernel, reinicia.</td></tr>
+    <tr><td><code>irokai actualizar</code></td><td>Una vez por semana: guarda una instantánea del sistema, actualiza el sistema y lo de AUR, avisa si hay versión nueva de Irokai y revisa que todo vaya bien. Si llega un Hyprland o un Quickshell que Irokai aún no ha probado, te propone esperar con esos dos (el resto se actualiza). Si se actualizó el kernel, reinicia.</td></tr>
     <tr><td><code>irokai diagnostico</code></td><td>Cuando algo raro pase: dice qué falla y cómo arreglarlo (también en el Centro → Inicio → Diagnóstico)</td></tr>
     <tr><td><code>irokai limpiar</code></td><td>Cada mes: borra cachés viejas y registros antiguos. Con <code>limpiar paquetes</code> ves los paquetes sin usar y decides</td></tr>
     <tr><td><kbd>Super</kbd>+<kbd>Shift</kbd>+<kbd>U</kbd></td><td>Actualizar el sistema de forma segura</td></tr>
@@ -583,29 +592,28 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
   <div class="grid rv">
     <div class="card"><span class="ico">🗂️</span><h4>Configuración</h4><p>Antes de instalarse, Irokai guardó una copia de tu configuración en <code>~/.local/share/irokai/copias/</code>. Para restaurarla: <code>tar xzf &lt;copia&gt; -C ~/.config</code></p></div>
     <div class="card"><span class="ico">📸</span><h4>Sistema entero</h4><p>Antes de cada actualización se guarda una instantánea. Para volver: reinicia, elige la instantánea en el <b>menú de arranque (Limine)</b> y, cuando arranque, acepta «restaurar». Es más seguro que hacerlo desde Btrfs Assistant, que puede dejarte con otro kernel. <code>irokai diagnostico</code> te dice si las instantáneas salen en el menú y, si no, cómo activarlo.</p></div>
-    <div class="card"><span class="ico">🧹</span><h4>Quitar Irokai</h4><p><code>./uninstall.sh</code> (en la carpeta donde descomprimiste Irokai) lo quita y deja todo como estaba, sin borrar tus fondos.</p></div>
+    <div class="card"><span class="ico">🧹</span><h4>Quitar Irokai</h4><p><code>~/.local/share/irokai/programa/uninstall.sh</code> lo quita y deja todo como estaba, sin borrar tus fondos.</p></div>
   </div>
   <h3 class="rv">Versiones nuevas de Irokai</h3>
   <p class="rv"><b>Si algo se rompe tras actualizar el sistema:</b> reinicia y, en el menú de arranque, elige la instantánea «Irokai: antes de actualizar». Vuelves a como estaba el equipo justo antes.</p>
-  <p class="rv">Cuando haya una versión nueva de Irokai, <code>irokai actualizar</code> te ofrece instalarla en el momento (comprueba la firma y, si algo falla, vuelve sola a la anterior). Si la descargaste con el enlace del email de compra:</p>
-<pre class="rv"><code><span class="k">irokai actualizar irokai</span> ~/Descargas/irokai-X.Y.Z.zip   <span class="c"># comprueba la firma, guarda tu versión y la instala</span>
-<span class="k">irokai actualizar volver</span>                             <span class="c"># si algo va mal, vuelve a la anterior</span>
-<span class="k">irokai contrato</span>                                      <span class="c"># ¿Hyprland y Noctalia siguen ofreciendo todo lo que usa Irokai?</span></code></pre>
-  <p class="rv">Solo se instalan zips oficiales (van firmados) y hace falta la licencia activa. Tu configuración y tus fondos no se tocan.</p>
+  <p class="rv">Cuando haya una versión nueva de Irokai, <code>irokai actualizar</code> te ofrece instalarla en el momento y, si algo falla, vuelve sola a la anterior. Si instalaste Irokai con <code>git clone</code>, la trae con git; si lo instalaste desde un zip, comprueba antes su firma.</p>
+<pre class="rv"><code><span class="k">irokai actualizar irokai</span>    <span class="c"># solo Irokai: trae la versión nueva y la instala</span>
+<span class="k">irokai actualizar volver</span>    <span class="c"># si algo va mal, vuelve a la anterior</span>
+<span class="k">irokai contrato</span>             <span class="c"># ¿Hyprland y Quickshell siguen ofreciendo todo lo que usa Irokai?</span></code></pre>
+  <p class="rv">Tu configuración y tus fondos no se tocan.</p>
   <h3 class="rv">Pedir ayuda</h3>
-  <p class="rv"><code>irokai soporte</code> crea <code>~/irokai-soporte.txt</code> con el diagnóstico y las versiones (sin tu nombre de usuario ni el del equipo) y lo copia al portapapeles. Pégalo en un email a soporte contando qué pasa.</p>
-  <h3 class="rv">Tu licencia</h3>
-  <p class="rv">Una licencia es para <b>una persona</b> y funciona en <b>un ordenador a la vez</b>. Para cambiar de ordenador, libérala en el anterior y actívala en el nuevo. El instalador te la pide al empezar y queda <b>guardada</b>: no vuelve a pedirla. Sin licencia activa Irokai no funciona (el escritorio arranca igual, con un aviso). Se comprueba sola una vez al día y, sin internet, sigue funcionando 30 días.</p>
-<pre class="rv"><code><span class="k">irokai licencia</span>                  <span class="c"># ver si está activada</span>
-<span class="k">irokai licencia</span> activar IRK1-…   <span class="c"># activar (también vale la clave del correo de compra)</span>
-<span class="k">irokai licencia</span> desactivar        <span class="c"># liberarla para usarla en otro ordenador</span></code></pre>
+  <p class="rv"><code>irokai soporte</code> crea <code>~/irokai-soporte.txt</code> con el diagnóstico y las versiones (sin tu nombre de usuario ni el del equipo) y lo copia al portapapeles. Te ofrece enviarlo al soporte, o pégalo en un email.</p>
+  <h3 class="rv">Comunidad</h3>
+  <p class="rv">En el <a href="https://discord.gg/xhvK4FKjq3">Discord de Irokai</a> hay ayuda, escritorios de la gente y las novedades antes que en ningún sitio. Desde el escritorio: <code>irokai comunidad</code> o Centro → Comunidad.</p>
+  <h3 class="rv">Irokai es libre</h3>
+  <p class="rv">Irokai es gratis y de código abierto (GPL-3.0): úsalo en todos tus equipos, cámbialo y compártelo. El código está en <a href="https://github.com/danitechIA/irokai">GitHub</a>.</p>
 
   <h3 class="rv">Primeros auxilios</h3>
   <div class="tabla rv"><table class="k">
     <tr><td><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F3</kbd></td><td>Terminal de texto aunque la pantalla esté congelada</td></tr>
     <tr><td><code>hyprctl configerrors</code></td><td>Errores en la configuración de Hyprland</td></tr>
     <tr><td><code>pantallas ambas</code></td><td>Si te quedas sin imagen en una pantalla</td></tr>
-    <tr><td><code>killall noctalia; noctalia &amp; disown</code></td><td>Reiniciar la barra si se cuelga</td></tr>
+    <tr><td><code>pkill -f "^qs -c irokai"; irokai _escritorio &amp; disown</code></td><td>Reiniciar el escritorio si se cuelga (normalmente vuelve solo)</td></tr>
     <tr><td><code>jctl</code></td><td>Errores del sistema desde el arranque</td></tr>
     <tr><td><code>nmtui</code></td><td>Arreglar el wifi desde la terminal</td></tr>
     <tr><td><code>fixpacman</code></td><td>Si pacman dice que la base de datos está bloqueada</td></tr>
@@ -618,7 +626,7 @@ footer .kanji{font:900 52px var(--serif);color:var(--acento2)}
 
 <footer>
   <div class="kanji">七転び八起き</div>
-  <p>«Cae siete veces, levántate ocho.»<br>Irokai · CachyOS + Hyprland + Noctalia</p>
+  <p>«Cae siete veces, levántate ocho.»<br>Irokai · CachyOS + Hyprland + Irokai Shell</p>
 </footer>
 
 <script>
