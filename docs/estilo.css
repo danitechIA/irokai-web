@@ -262,3 +262,33 @@ dialog[open]{animation:aparece .45s var(--curva)}
 .esperando{margin:0 0 14px;font-weight:600;color:var(--papel)}
 .esperando b{color:var(--acento);font-size:1.15em}
 .esperando-heroe{margin:18px 0 0;font-size:.95rem;color:var(--gris)}
+
+/* ───────── Irokai 3: capa de cristal (diciembre 2026) ───────── */
+body{background:#08080b}
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;
+  background:radial-gradient(40vmax 30vmax at 15% 10%,color-mix(in srgb,var(--acento) 16%,transparent),transparent 70%),
+             radial-gradient(45vmax 35vmax at 85% 30%,color-mix(in srgb,var(--acento2) 10%,transparent),transparent 70%),
+             radial-gradient(50vmax 40vmax at 50% 100%,color-mix(in srgb,var(--acento) 9%,transparent),transparent 70%);
+  filter:blur(10px);animation:aurora 24s ease-in-out infinite alternate}
+@keyframes aurora{to{transform:translate3d(3vmax,-2vmax,0) scale(1.06)}}
+.cab.solida{background:rgba(12,12,16,.55);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.07)}
+.caja,.func,.paso,.tarjeta-precio,.faq details,.visor{background:linear-gradient(160deg,rgba(255,255,255,.065),rgba(255,255,255,.02));
+  border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(18px) saturate(150%);-webkit-backdrop-filter:blur(18px) saturate(150%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 20px 50px -30px rgba(0,0,0,.8);border-radius:24px}
+.func{transition:transform .5s var(--curva),border-color .4s}
+.func:hover{border-color:color-mix(in srgb,var(--acento) 45%,rgba(255,255,255,.1))}
+.func video{border-bottom:1px solid rgba(255,255,255,.06)}
+.monitor{border-radius:24px;padding:8px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 40px 120px -40px color-mix(in srgb,var(--acento) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.15)}
+.monitor video{border-radius:17px}
+.boton{border-radius:999px}
+.etiqueta{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h1,h2{letter-spacing:-.025em}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tres .caja h3{margin:0 0 8px}.tres .caja p{color:var(--gris);margin:0 0 16px}
+pre.cmd{margin:0;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.07);font:14px/1.7 var(--mono);color:var(--papel);overflow-x:auto;white-space:pre}
+.privacidad{display:grid;grid-template-columns:1.4fr 1fr;gap:32px;align-items:center;padding:44px}
+.privacidad h2{margin:.3em 0 .4em}.privacidad .kanji{font:900 1rem var(--kanji);color:var(--acento);letter-spacing:.3em}
+@media (max-width:900px){.tres,.privacidad{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+.etiqueta b{white-space:nowrap}
