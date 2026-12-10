@@ -1,14 +1,17 @@
 {
- "version": "2.2.9",
- "fecha": "2026-11-09",
+ "version": "3.0.1",
+ "fecha": "2026-12-11",
  "notas": [
-  "Arreglado: el pack de juegos (Steam, Lutris, Heroic…) no se instalaba si el sistema tenía actualizaciones pendientes: ahora actualiza primero, de forma segura.",
-  "Arreglado: si falla un servidor de descargas, el pack de juegos lo vuelve a intentar en vez de cancelarlo todo.",
-  "Arreglado: al terminar de instalar el pack de juegos ya no se abre una pantalla de configuración de la terminal."
+  "Nuevo: Irokai 3: escritorio propio (Irokai Shell, sobre Quickshell), gratis y de código libre (GPL-3.0).",
+  "Nuevo: Centro más sencillo: los ajustes finos están en «Mostrar todas las opciones», al final de cada pestaña; el buscador los encuentra siempre.",
+  "Nuevo: el dock puede salir solo en la pantalla externa o solo en la del portátil.",
+  "Mejorado: con el marco de pantalla, barra y marco son una sola pieza y las esquinas siguen la forma de las ventanas.",
+  "Arreglado: al cambiar de fondo varias veces seguidas (Super+N), la animación a veces salía desde un fondo anterior.",
+  "Arreglado: tirones en juegos en portátiles con gráfica NVIDIA."
  ],
  "probado": {
-  "hyprland": "0.57.1",
-  "noctalia": "5.4.1"
+  "hyprland": "0.57.2",
+  "noctalia": "5.7.0"
  },
  "certificado": {
   "hyprland": [
@@ -18,7 +21,8 @@
   "noctalia": [
    "5.2",
    "5.3",
-   "5.4"
+   "5.4",
+   "5.7"
   ]
  },
  "zip": "https://irokai-descargas.irokai-descargas.workers.dev/descargar?version={version}&clave={clave}&instancia={instancia}"

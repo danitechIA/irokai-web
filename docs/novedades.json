@@ -1,1 +1,18 @@
-[]
+[
+ {
+  "version": "3.0.1",
+  "fecha": "2026-12-11",
+  "notas": [
+   "Nuevo: Irokai 3: escritorio propio (Irokai Shell, sobre Quickshell), gratis y de código libre (GPL-3.0).",
+   "Nuevo: Centro más sencillo: los ajustes finos están en «Mostrar todas las opciones», al final de cada pestaña; el buscador los encuentra siempre.",
+   "Nuevo: el dock puede salir solo en la pantalla externa o solo en la del portátil.",
+   "Mejorado: con el marco de pantalla, barra y marco son una sola pieza y las esquinas siguen la forma de las ventanas.",
+   "Arreglado: al cambiar de fondo varias veces seguidas (Super+N), la animación a veces salía desde un fondo anterior.",
+   "Arreglado: tirones en juegos en portátiles con gráfica NVIDIA."
+  ],
+  "probado": {
+   "hyprland": "0.57.2",
+   "quickshell": "0.3.2"
+  }
+ }
+]
