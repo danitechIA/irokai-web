@@ -1,13 +1,14 @@
 {
- "version": "3.0.1",
- "fecha": "2026-12-11",
+ "version": "3.0.2",
+ "fecha": "2026-12-14",
  "notas": [
-  "Nuevo: Irokai 3: escritorio propio (Irokai Shell, sobre Quickshell), gratis y de código libre (GPL-3.0).",
-  "Nuevo: Centro más sencillo: los ajustes finos están en «Mostrar todas las opciones», al final de cada pestaña; el buscador los encuentra siempre.",
-  "Nuevo: el dock puede salir solo en la pantalla externa o solo en la del portátil.",
-  "Mejorado: con el marco de pantalla, barra y marco son una sola pieza y las esquinas siguen la forma de las ventanas.",
-  "Arreglado: al cambiar de fondo varias veces seguidas (Super+N), la animación a veces salía desde un fondo anterior.",
-  "Arreglado: tirones en juegos en portátiles con gráfica NVIDIA."
+  "Nuevo: 19 animaciones al cambiar de fondo; de serie, una distinta cada vez.",
+  "Nuevo: Super+N cambia de fondo en la misma carpeta y Super+Shift+N pasa a la siguiente.",
+  "Nuevo: barra más personalizable (cápsulas, barra despegada, piezas Grabar, Gráfica, Disco, Batería y Dibujar) y looks «Escenario» y «Bloques».",
+  "Nuevo: «Apps del dock» en el Centro y «Fondo del dock» para ver solo los iconos.",
+  "Mejorado: Centro más fluido y menú «Añadir un widget» rediseñado.",
+  "Arreglado: apps GTK/Qt, btop y cava vuelven a tomar los colores del fondo; fondos en blanco y negro sin colores inventados.",
+  "Arreglado: Super+Tab y el dock te llevan a la app aunque esté en otro escritorio."
  ],
  "probado": {
   "hyprland": "0.57.2",
