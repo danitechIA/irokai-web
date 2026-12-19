@@ -1,5 +1,20 @@
 [
  {
+  "version": "3.0.3",
+  "fecha": "2026-12-19",
+  "notas": [
+   "Nuevo: al editar widgets (Super+Shift+E), Retroceso o Supr quita el elegido y Esc termina.",
+   "Mejorado: el selector de fondos (Super+N) muestra las imágenes al instante y la rueda ya no lo lanza lejos al girarla rápido.",
+   "Mejorado: el aviso de actualización al iniciar sesión sale aunque haya un panel abierto.",
+   "Arreglado: el destello blanco al moverte por el selector de fondos o al cambiar de categoría.",
+   "Arreglado: ya se pueden quitar todos los widgets (el último volvía como reloj)."
+  ],
+  "probado": {
+   "hyprland": "0.57.2",
+   "quickshell": "0.3.2"
+  }
+ },
+ {
   "version": "3.0.2",
   "fecha": "2026-12-14",
   "notas": [
