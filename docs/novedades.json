@@ -1,5 +1,23 @@
 [
  {
+  "version": "3.1.0",
+  "fecha": "2026-12-22",
+  "notas": [
+   "Nuevo: 47 escritorios listos para poner con un clic (Super+Alt+E), y los tuyos guardados con nombre.",
+   "Nuevo: 30 widgets, 17 barras y más formas de panel, dock, avisos y volumen.",
+   "Nuevo: modo enfoque con rondas de trabajo y descanso (Super+Mayús+O).",
+   "Nuevo: funciona también en niri, sway, labwc y Wayfire, además de Hyprland (en pruebas).",
+   "Nuevo: en pruebas en Fedora 44, Debian testing, openSUSE Tumbleweed y Void Linux.",
+   "Mejorado: cambiar de escritorio, de panel o de fondo ya no da saltos.",
+   "Mejorado: más ligero al abrir los paneles, y los paneles se manejan también con el teclado.",
+   "Arreglado: guardar o probar un escritorio varias veces ya no llena «Mis escritorios» de copias iguales."
+  ],
+  "probado": {
+   "hyprland": "0.57.2",
+   "quickshell": "0.3.2"
+  }
+ },
+ {
   "version": "3.0.3",
   "fecha": "2026-12-19",
   "notas": [
