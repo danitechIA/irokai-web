@@ -2,13 +2,9 @@
 (() => {
   const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const D = window.IROKAI || {};
+  const D = window.IROKAI || {}, EN = document.documentElement.lang === 'en';
   const raiz = document.documentElement;
   if (/[?&]qa/.test(location.search)) raiz.classList.add('qa');
-
-  /* aviso emergente */
-  const aviso = $('#aviso'); let tAviso;
-  const avisar = (html, ms = 4200) => { aviso.innerHTML = html; aviso.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('ver'), ms); };
 
   /* cabecera sólida + barra de progreso */
   const cab = $('#cab'), prog = $('#progreso');
@@ -119,68 +115,50 @@
     $$('.flechas button', visor).forEach(b => b.addEventListener('click', () => {
       const n = E[ei].imagenes.length; ii = (ii + +b.dataset.paso + n) % n; pintar();
     }));
+    /* aviso de la tecla T: se crea la primera vez que se usa */
+    let aviso, tAviso;
+    const avisar = (texto, ms) => {
+      if (!aviso) { aviso = document.createElement('div'); aviso.id = 'aviso'; aviso.setAttribute('role', 'status'); document.body.append(aviso); aviso.offsetWidth; }
+      aviso.innerHTML = texto; aviso.classList.add('ver'); clearTimeout(tAviso); tAviso = setTimeout(() => aviso.classList.remove('ver'), ms);
+    };
     addEventListener('keydown', e => {
       if (e.target.closest('input,textarea')) return;
-      if (e.key.toLowerCase() === 't' && !e.ctrlKey && !e.metaKey) { ei = (ei + 1) % E.length; ii = 0; pintar(); avisar(`Estética: <b>${E[ei].simbolo} ${E[ei].nombre}</b> · pulsa <b>T</b> para seguir`, 1800); }
+      if (e.key.toLowerCase() === 't' && !e.ctrlKey && !e.metaKey) { ei = (ei + 1) % E.length; ii = 0; pintar(); avisar(EN ? `Look: <b>${E[ei].simbolo} ${E[ei].nombre}</b> · press <b>T</b> for more` : `Estética: <b>${E[ei].simbolo} ${E[ei].nombre}</b> · pulsa <b>T</b> para seguir`, 1800); }
     });
     pintar();
   }
 
-  /* compra: enlace de Lemon Squeezy; si aún no está a la venta, lleva al formulario «Avísame» */
-  const form = $('#avisame');
-  $$('[data-comprar]').forEach(a => a.addEventListener('click', ev => {
-    if (D.compra && a.hasAttribute('data-real')) { ev.preventDefault(); location.href = D.compra; return; }
-    if (form) { ev.preventDefault(); $('#precio').scrollIntoView({ behavior: quieto ? 'auto' : 'smooth', block: 'center' }); setTimeout(() => $('#av-email').focus({ preventScroll: true }), quieto ? 0 : 700); }
-  }));
-
-  /* contador REAL de la lista de espera (lo actualiza cada 6 h una tarea de GitHub con Buttondown) */
-  if (form) fetch('esperando.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
-    const n = j && +j.n, min = +D.esperando_min || 1;
-    if (!n || n < min) return;
-    $$('[data-esperando]').forEach(b => b.textContent = n.toLocaleString('es-ES'));
-    if (n === 1) $$('.esperando').forEach(p => p.innerHTML = p.innerHTML.replace('personas esperando', 'persona esperando').replace('personas ya esperan', 'persona ya espera'));
-    $$('.esperando').forEach(p => p.hidden = false);
-  }).catch(() => {});
-
-  /* vuelta desde Buttondown: ?apuntado (falta confirmar) o ?confirmado (ya en la lista) */
-  const vuelta = new URLSearchParams(location.search);
-  if (vuelta.has('confirmado') || vuelta.has('apuntado')) {
-    const ok = vuelta.has('confirmado');
-    setTimeout(() => avisar(ok ? '🎉 <b>¡Confirmado!</b> Ya estás en la lista de Irokai. Te avisaremos el día del lanzamiento.'
-                               : '✉️ <b>¡Casi!</b> Revisa tu correo y pulsa <b>Confirmar</b> para entrar en la lista.', 8000), 600);
-    if (ok && form) { form.classList.add('hecho'); form.innerHTML = '<p class="ok">✅ <b>Ya estás en la lista.</b> El día que Irokai salga te llegará un email con el precio de lanzamiento.</p>'; }
-    history.replaceState(null, '', location.pathname + location.hash);
+  /* galería de escritorios: la foto nueva se decodifica antes de cambiar, y la anterior se desvanece encima */
+  const esc = $('#esc');
+  if (esc) {
+    const fig = $('.grande', esc), tit = $('figcaption b', esc), des = $('figcaption span', esc), tira = $('.tira', esc), bs = $$('.tira button', esc), gs = $$('.grupos button', esc);
+    const base = $('img', fig).getAttribute('src').replace(/[^/]+$/, '');
+    let turno = 0;
+    const poner = async (b, mover) => {
+      const yo = ++turno, n = new Image(); n.src = base + b.dataset.id + '.webp'; n.alt = (EN ? 'Irokai desktop: ' : 'Escritorio de Irokai: ') + $('span', b).textContent;
+      bs.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      if (mover) tira.scrollTo({ left: b.offsetLeft - tira.offsetLeft - (tira.clientWidth - b.offsetWidth) / 2, behavior: quieto ? 'auto' : 'smooth' });
+      try { await n.decode(); } catch (e) { return; }
+      if (yo !== turno) return;
+      const antes = $$('img', fig); fig.prepend(n);
+      antes.forEach((v, i) => { if (quieto || i) v.remove(); else { v.classList.add('sale'); setTimeout(() => v.remove(), 500); } });
+      tit.textContent = $('span', b).textContent; des.textContent = $('small', b).textContent;
+    };
+    const vistos = () => bs.filter(b => !b.hidden), puesto = () => bs.find(b => b.getAttribute('aria-pressed') === 'true');
+    bs.forEach(b => {
+      b.addEventListener('click', () => poner(b, true));
+      b.addEventListener('pointerenter', () => { new Image().src = base + b.dataset.id + '.webp'; }, { passive: true, once: true });
+    });
+    gs.forEach(g => g.addEventListener('click', () => {
+      gs.forEach(x => x.setAttribute('aria-pressed', String(x === g)));
+      bs.forEach(b => { b.hidden = !!g.dataset.g && b.dataset.t !== g.dataset.g; });
+      tira.scrollLeft = 0; if (puesto()?.hidden) poner(vistos()[0], false);
+    }));
+    tira.addEventListener('keydown', e => {
+      const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); const v = vistos(), n = v[(v.indexOf(puesto()) + d + v.length) % v.length]; n.focus({ preventScroll: true }); poner(n, true);
+    });
   }
-
-  /* lista de aviso (Buttondown o MailerLite): envía el email sin salir de la página */
-  if (form) form.addEventListener('submit', async ev => {
-    ev.preventDefault();
-    const email = form.email.value.trim(), boton = $('button[type=submit]', form);
-    if (form.web.value) return;                                    // trampa para bots
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { avisar('✉️ Escribe un <b>email válido</b>.'); form.email.focus(); return; }
-    if (!form.acepto.checked) { avisar('☑️ Marca la casilla para que podamos avisarte.'); return; }
-    if (!D.lista) { avisar('🚧 La lista de aviso se abre en unos días. Vuelve pronto.'); return; }
-    boton.disabled = true; boton.textContent = 'Enviando…';
-    try {
-      const fd = new FormData();
-      if (/mailerlite/.test(D.lista)) {                            // MailerLite: responde con JSON
-        fd.append('fields[email]', email); fd.append('ml-submit', '1'); fd.append('anticsrf', 'true');
-        const r = await fetch(D.lista, { method: 'POST', body: fd });
-        const j = await r.json().catch(() => ({}));
-        if (!r.ok || j.success === false) throw new Error();
-      } else {                                                     // Buttondown: envío simple (respuesta opaca)
-        fd.append('email', email); fd.append('tag', 'lanzamiento');
-        await fetch(D.lista, { method: 'POST', body: fd, mode: 'no-cors' });
-      }
-      form.classList.add('hecho');
-      form.innerHTML = '<p class="ok">✅ <b>¡Apuntado!</b> Te hemos enviado un email a <b></b>: ábrelo y pulsa <b>Confirmar</b> para entrar en la lista. Si no lo ves, mira en spam o promociones.</p>';
-      $('.ok b:nth-of-type(2)', form).textContent = email;
-      avisar('✅ <b>¡Apuntado!</b> Revisa tu correo para confirmar.', 6000);
-    } catch {
-      boton.disabled = false; boton.textContent = 'Avísame';
-      avisar('⚠️ No se ha podido enviar. Prueba otra vez en un momento.');
-    }
-  });
 
   /* tráiler en una ventana (solo se descarga si lo abres) */
   const dlg = $('#trailer');
@@ -198,7 +176,7 @@
   /* copiar comandos */
   $$('.copiar').forEach(b => b.addEventListener('click', () => {
     const t = b.parentElement.innerText.split('\n').filter(l => l.startsWith('$')).map(l => l.replace(/^\$\s*/, '')).join('\n');
-    navigator.clipboard.writeText(t).then(() => { b.textContent = '¡copiado!'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'copiar'; b.classList.remove('ok'); }, 1500); });
+    navigator.clipboard.writeText(t).then(() => { b.textContent = EN ? 'copied!' : '¡copiado!'; b.classList.add('ok'); setTimeout(() => { b.textContent = EN ? 'copy' : 'copiar'; b.classList.remove('ok'); }, 1500); });
   }));
 
   /* menú móvil */
