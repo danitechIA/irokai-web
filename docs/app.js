@@ -160,6 +160,33 @@
     });
   }
 
+  /* muro de fondos: filtro por tipo, y en grande con flechas y descarga */
+  const muro = $('#muro'), ver = $('#ver-fondo');
+  if (muro && ver) {
+    const fs = $$('.mosaico button', muro), gs = $$('.grupos button', muro), img = $('img', ver), nom = $('b', ver), baja = $('a', ver);
+    const base = $('.mosaico img', muro).getAttribute('src').replace(/[^/]+$/, '');
+    let ahora = null, turno = 0;
+    const poner = async b => {
+      ahora = b; const yo = ++turno, src = base + b.dataset.f + '.webp';
+      nom.textContent = img.alt = b.getAttribute('aria-label'); baja.href = src; baja.download = b.dataset.f + '.webp';
+      img.src = $('img', b).src;                                    // la pequeña al momento, y la grande cuando está lista
+      const n = new Image(); n.src = src;
+      try { await n.decode(); } catch (e) { return; }
+      if (yo === turno) img.src = src;
+    };
+    const mover = d => { const v = fs.filter(b => !b.hidden); poner(v[(v.indexOf(ahora) + d + v.length) % v.length]); };
+    fs.forEach(b => b.addEventListener('click', () => { poner(b); ver.showModal(); }));
+    gs.forEach(g => g.addEventListener('click', () => {
+      gs.forEach(x => x.setAttribute('aria-pressed', String(x === g)));
+      fs.forEach(b => { b.hidden = !!g.dataset.g && b.dataset.t !== g.dataset.g; });
+    }));
+    $$('[data-paso]', ver).forEach(b => b.addEventListener('click', () => mover(+b.dataset.paso)));
+    ver.addEventListener('keydown', e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (d) { e.preventDefault(); mover(d); } });
+    $('.cerrar', ver).addEventListener('click', () => ver.close());
+    ver.addEventListener('click', e => { if (e.target === ver) ver.close(); });
+    ver.addEventListener('close', () => ahora && ahora.focus({ preventScroll: true }));
+  }
+
   /* tráiler en una ventana (solo se descarga si lo abres) */
   const dlg = $('#trailer');
   if (dlg) {

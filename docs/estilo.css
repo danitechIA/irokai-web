@@ -319,3 +319,24 @@ pre.cmd{margin:0;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.35)
   .visor .info{left:10px;right:10px;bottom:10px;padding:10px 14px}
   .visor .info h3{font-size:1.1rem}.visor .info p{font-size:.84rem;line-height:1.35}
 }
+
+/* ───────── Muro de fondos ───────── */
+.mosaico{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.mosaico button{appearance:none;border:0;padding:0;background:var(--t1);border-radius:14px;overflow:hidden;aspect-ratio:16/9;cursor:zoom-in;position:relative}
+.mosaico button[hidden]{display:none}
+.mosaico img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s var(--curva)}
+.mosaico button:hover img{transform:scale(1.05)}
+.mosaico button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
+.mosaico button:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+.sub-h{margin:56px 0 18px;font-size:1.35rem}
+dialog#ver-fondo{width:min(1500px,94vw,calc(82vh*16/9));padding:0;border:0;border-radius:20px;background:var(--t1);color:var(--papel);overflow:hidden;box-shadow:0 40px 120px -20px #000}
+dialog#ver-fondo::backdrop{background:rgba(5,5,8,.86);backdrop-filter:blur(10px)}
+dialog#ver-fondo img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+dialog#ver-fondo .pie{display:flex;align-items:center;gap:12px;padding:12px 16px}
+dialog#ver-fondo .pie b{min-width:7.5em;text-align:center}
+dialog#ver-fondo .pie .boton{margin-left:auto;padding:10px 20px}
+dialog#ver-fondo .pie button,dialog#ver-fondo .cerrar{width:40px;height:40px;border-radius:50%;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.08);color:inherit;font-size:20px;cursor:pointer}
+dialog#ver-fondo .cerrar{position:absolute;top:14px;right:14px;z-index:2;font-size:16px;background:rgba(10,10,14,.6);backdrop-filter:blur(12px)}
+@media (max-width:640px){.mosaico{grid-template-columns:repeat(3,1fr);gap:8px}.mosaico button{border-radius:10px}}
+#fondos{scroll-margin-top:90px}
+@media (max-width:480px){dialog#ver-fondo .pie{gap:8px;padding:12px}dialog#ver-fondo .pie b{min-width:5.5em}dialog#ver-fondo .pie .boton{flex:none;padding:10px 16px}dialog#ver-fondo .pie button{flex:none}}
