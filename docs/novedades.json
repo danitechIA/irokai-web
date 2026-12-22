@@ -1,5 +1,20 @@
 [
  {
+  "version": "3.2.0",
+  "fecha": "2026-12-22",
+  "notas": [
+   "Nuevo: los 48 fondos de Irokai, rehechos desde cero: 44 fijos y 4 animados, con luz y volumen, y con sitio para la barra, el dock y los widgets. Al actualizar cambian solos; los tuyos no se tocan.",
+   "Mejorado: los fondos de Irokai vienen ya dibujados y se preparan en segundos.",
+   "Mejorado: niri funciona también en openSUSE, y niri y Wayfire arrancan aunque la distribución no traiga su configuración de ejemplo.",
+   "Arreglado: si el escritorio se cierra por un fallo, vuelve solo en unos segundos.",
+   "Arreglado: con el marco de pantalla, ya no asoma el fondo en las esquinas de la barra."
+  ],
+  "probado": {
+   "hyprland": "0.57.2",
+   "quickshell": "0.3.2"
+  }
+ },
+ {
   "version": "3.1.0",
   "fecha": "2026-12-22",
   "notas": [

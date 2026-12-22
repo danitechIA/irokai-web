@@ -1,15 +1,12 @@
 {
- "version": "3.1.0",
+ "version": "3.2.0",
  "fecha": "2026-12-22",
  "notas": [
-  "Nuevo: 47 escritorios listos para poner con un clic (Super+Alt+E), y los tuyos guardados con nombre.",
-  "Nuevo: 30 widgets, 17 barras y más formas de panel, dock, avisos y volumen.",
-  "Nuevo: modo enfoque con rondas de trabajo y descanso (Super+Mayús+O).",
-  "Nuevo: funciona también en niri, sway, labwc y Wayfire, además de Hyprland (en pruebas).",
-  "Nuevo: en pruebas en Fedora 44, Debian testing, openSUSE Tumbleweed y Void Linux.",
-  "Mejorado: cambiar de escritorio, de panel o de fondo ya no da saltos.",
-  "Mejorado: más ligero al abrir los paneles, y los paneles se manejan también con el teclado.",
-  "Arreglado: guardar o probar un escritorio varias veces ya no llena «Mis escritorios» de copias iguales."
+  "Nuevo: los 48 fondos de Irokai, rehechos desde cero: 44 fijos y 4 animados, con luz y volumen, y con sitio para la barra, el dock y los widgets. Al actualizar cambian solos; los tuyos no se tocan.",
+  "Mejorado: los fondos de Irokai vienen ya dibujados y se preparan en segundos.",
+  "Mejorado: niri funciona también en openSUSE, y niri y Wayfire arrancan aunque la distribución no traiga su configuración de ejemplo.",
+  "Arreglado: si el escritorio se cierra por un fallo, vuelve solo en unos segundos.",
+  "Arreglado: con el marco de pantalla, ya no asoma el fondo en las esquinas de la barra."
  ],
  "probado": {
   "hyprland": "0.57.2",
