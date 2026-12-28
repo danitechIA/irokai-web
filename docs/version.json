@@ -1,12 +1,10 @@
 {
- "version": "3.2.0",
- "fecha": "2026-12-22",
+ "version": "3.3.0",
+ "fecha": "2026-12-28",
  "notas": [
-  "Nuevo: los 48 fondos de Irokai, rehechos desde cero: 44 fijos y 4 animados, con luz y volumen, y con sitio para la barra, el dock y los widgets. Al actualizar cambian solos; los tuyos no se tocan.",
-  "Mejorado: los fondos de Irokai vienen ya dibujados y se preparan en segundos.",
-  "Mejorado: niri funciona también en openSUSE, y niri y Wayfire arrancan aunque la distribución no traiga su configuración de ejemplo.",
-  "Arreglado: si el escritorio se cierra por un fallo, vuelve solo en unos segundos.",
-  "Arreglado: con el marco de pantalla, ya no asoma el fondo en las esquinas de la barra."
+  "Nuevo: pestaña Usuario en Ajustes para elegir y recortar tu foto; se ve en el bloqueo, el saludo, el lanzador y los ajustes rápidos. Hecha por lunnlyys, la primera contribución de la comunidad.",
+  "Nuevo: tu foto y tu nombre también en la barra lateral de Ajustes, si quieres.",
+  "Mejorado: al quitar la foto va a la papelera, no se borra."
  ],
  "probado": {
   "hyprland": "0.57.2",
