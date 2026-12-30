@@ -340,3 +340,32 @@ dialog#ver-fondo .cerrar{position:absolute;top:14px;right:14px;z-index:2;font-si
 @media (max-width:640px){.mosaico{grid-template-columns:repeat(3,1fr);gap:8px}.mosaico button{border-radius:10px}}
 #fondos{scroll-margin-top:90px}
 @media (max-width:480px){dialog#ver-fondo .pie{gap:8px;padding:12px}dialog#ver-fondo .pie b{min-width:5.5em}dialog#ver-fondo .pie .boton{flex:none;padding:10px 16px}dialog#ver-fondo .pie button{flex:none}}
+
+/* Discord: botón propio (cabecera, portada, instalar) y aviso de la esquina, que no tapa ni bloquea nada */
+.boton.discord{--b:#5865F2}
+.boton.discord svg{flex:none}
+.cab .contenedor{gap:14px}.cab .boton{flex:none;white-space:nowrap}.cab .boton.discord{order:1}.cab .boton:not(.discord){order:2}
+nav.menu a{white-space:nowrap}
+.boton.ancho{width:100%;justify-content:center}.boton.ancho+.boton.ancho{margin-top:12px}
+.invita{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:14px;padding:14px 14px 14px 18px;border-radius:20px;
+  background:rgba(18,18,24,.9);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(18px);box-shadow:0 24px 60px -20px #000;
+  opacity:0;transform:translateY(24px);visibility:hidden;transition:opacity .45s,transform .45s var(--curva),visibility 0s .45s}
+.invita[hidden]{display:none}
+.invita.ver{opacity:1;transform:none;visibility:visible;transition-delay:0s}
+.invita>svg{width:28px;height:28px;color:#8B95FF;flex:none}
+.invita b,.invita span{display:block;line-height:1.35}
+.invita span{color:var(--gris);font-size:.86rem}
+.invita .cerrar{width:36px;height:36px;flex:none;border:0;border-radius:50%;background:none;color:var(--gris);font-size:15px;cursor:pointer}
+.invita .cerrar:hover{background:rgba(255,255,255,.1);color:var(--papel)}
+@media (max-width:960px){
+  .cab .boton.discord{display:inline-flex;margin-left:auto}
+  .cab .hamburguesa{margin-left:0;order:2}
+}
+@media (max-width:600px){
+  .invita{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));gap:10px;padding:10px 8px 10px 14px}
+  .invita>div{flex:1;min-width:0}.invita b{font-size:.95rem}.invita span{font-size:.78rem}
+  /* desde el móvil no se puede instalar: lo primero es el Discord */
+  .heroe .acciones .boton{width:100%;justify-content:center}.heroe .acciones .discord{order:-1}
+}
+@media (min-width:961px) and (max-width:1180px){.cab .boton:not(.discord){display:none}nav.menu{gap:2px}nav.menu a{padding:8px}}
+@media (max-width:420px){.compat span{flex:0 1 auto;white-space:normal}.legal code,.faq code{overflow-wrap:anywhere}}

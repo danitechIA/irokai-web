@@ -44,6 +44,8 @@
       } else [...n.childNodes].forEach(partir);
     };
     [...h.childNodes].forEach(partir);
+    // the gradient, letter by letter: cut out of the parent's background, Chrome doesn't paint letters that are animated on their own
+    $$('.acento', h).forEach(p => $$('.letra', p).forEach((l, k, t) => l.style.webkitTextFillColor = `color-mix(in srgb, var(--acento2) ${Math.round(100 * k / Math.max(1, t.length - 1))}%, var(--acento))`));
   });
 
   /* aparición al hacer scroll */
@@ -205,6 +207,21 @@
     const t = b.parentElement.innerText.split('\n').filter(l => l.startsWith('$')).map(l => l.replace(/^\$\s*/, '')).join('\n');
     navigator.clipboard.writeText(t).then(() => { b.textContent = EN ? 'copied!' : '¡copiado!'; b.classList.add('ok'); setTimeout(() => { b.textContent = EN ? 'copy' : 'copiar'; b.classList.remove('ok'); }, 1500); });
   }));
+
+  /* aviso del Discord: entra solo, no quita el foco ni tapa la página; se aparta donde ya hay otro botón de Discord y, si se cierra, no vuelve */
+  const inv = $('#invita');
+  if (inv) {
+    let cerrado = false; try { cerrado = !!localStorage.getItem('irokai-invita'); } catch (e) {}
+    if (!cerrado) {
+      const tapan = new Set(); let listo = false;
+      const mirar = () => inv.classList.toggle('ver', listo && !cerrado && !tapan.size);
+      const o = new IntersectionObserver(es => { es.forEach(e => tapan[e.isIntersecting ? 'add' : 'delete'](e.target)); mirar(); });
+      $$('.tarjeta-precio, .final, footer').forEach(el => o.observe(el));
+      inv.hidden = false;
+      setTimeout(() => { listo = true; mirar(); }, 1200);
+      $('.cerrar', inv).addEventListener('click', () => { cerrado = true; mirar(); try { localStorage.setItem('irokai-invita', '1'); } catch (e) {} });
+    }
+  }
 
   /* menú móvil */
   const ham = $('.hamburguesa'), menu = $('#menu');
