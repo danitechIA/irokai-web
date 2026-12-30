@@ -167,6 +167,11 @@
   if (muro && ver) {
     const fs = $$('.mosaico button', muro), gs = $$('.grupos button', muro), img = $('img', ver), nom = $('b', ver), baja = $('a', ver);
     const base = $('.mosaico img', muro).getAttribute('src').replace(/[^/]+$/, '');
+    // de entrada, uno de cada tipo, dos filas: bajar por la página no obliga a pasar por los 44
+    const tipos = new Set(), cuantos = 2 * Math.max(3, getComputedStyle($('.mosaico', muro)).gridTemplateColumns.split(' ').length), todos = $('#ver-todos');
+    fs.forEach(b => { if (tipos.size < cuantos && !tipos.has(b.dataset.t)) { tipos.add(b.dataset.t); b.dataset.muestra = ''; } });
+    muro.classList.add('corto');
+    todos.addEventListener('click', () => { muro.classList.remove('corto'); fs.find(b => !('muestra' in b.dataset)).focus({ preventScroll: true }); });
     let ahora = null, turno = 0;
     const poner = async b => {
       ahora = b; const yo = ++turno, src = base + b.dataset.f + '.webp';
@@ -180,6 +185,7 @@
     fs.forEach(b => b.addEventListener('click', () => { poner(b); ver.showModal(); }));
     gs.forEach(g => g.addEventListener('click', () => {
       gs.forEach(x => x.setAttribute('aria-pressed', String(x === g)));
+      muro.classList.toggle('corto', !g.dataset.g);                 // «Todos» vuelve a la muestra
       fs.forEach(b => { b.hidden = !!g.dataset.g && b.dataset.t !== g.dataset.g; });
     }));
     $$('[data-paso]', ver).forEach(b => b.addEventListener('click', () => mover(+b.dataset.paso)));

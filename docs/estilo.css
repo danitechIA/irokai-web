@@ -328,6 +328,10 @@ pre.cmd{margin:0;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.35)
 .mosaico button:hover img{transform:scale(1.05)}
 .mosaico button::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12);pointer-events:none}
 .mosaico button:focus-visible{outline:2px solid var(--acento);outline-offset:3px}
+/* solo una muestra (uno de cada tipo): el resto, con el botón o eligiendo un tipo. Sin JavaScript se ven todos */
+.ver-todos{display:none}
+.muro.corto .ver-todos{display:flex;width:max-content;margin:20px auto 0}
+.muro.corto .mosaico button:not([data-muestra]){display:none}
 .sub-h{margin:56px 0 18px;font-size:1.35rem}
 dialog#ver-fondo{width:min(1500px,94vw,calc(82vh*16/9));padding:0;border:0;border-radius:20px;background:var(--t1);color:var(--papel);overflow:hidden;box-shadow:0 40px 120px -20px #000}
 dialog#ver-fondo::backdrop{background:rgba(5,5,8,.86);backdrop-filter:blur(10px)}
