@@ -1,10 +1,12 @@
 {
- "version": "3.3.0",
- "fecha": "2026-12-28",
+ "version": "3.4.0",
+ "fecha": "2026-12-30",
  "notas": [
-  "Nuevo: pestaña Usuario en Ajustes para elegir y recortar tu foto; se ve en el bloqueo, el saludo, el lanzador y los ajustes rápidos. Hecha por lunnlyys, la primera contribución de la comunidad.",
-  "Nuevo: tu foto y tu nombre también en la barra lateral de Ajustes, si quieres.",
-  "Mejorado: al quitar la foto va a la papelera, no se borra."
+  "Nuevo: al cambiar de fondo, los colores de la barra, el dock y las ventanas cambian con la misma animación, por donde va pasando el fondo nuevo. Se puede apagar en Movimiento.",
+  "Mejorado: el Centro (Super+M) se abre antes y cambia de apartado más rápido, con el contenido entrando desde el lado al que vas.",
+  "Mejorado: botones, opciones y listas desplegables con transiciones más suaves en todos los paneles.",
+  "Arreglado: al volver a abrir el Centro, las tarjetas tardaban casi un segundo en aparecer.",
+  "Arreglado: con niri 26.12, Super+Alt+C vuelve a abrir el menú de apagar."
  ],
  "probado": {
   "hyprland": "0.57.2",
